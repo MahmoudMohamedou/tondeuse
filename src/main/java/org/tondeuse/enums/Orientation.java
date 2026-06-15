@@ -1,6 +1,6 @@
-package org.tondeuse;
+package org.tondeuse.enums;
 
-public enum OrientationEnum {
+public enum Orientation {
     NORD('N'),
     SUD('S'),
     EST('E'),
@@ -8,7 +8,7 @@ public enum OrientationEnum {
 
     private final char value;
 
-    OrientationEnum(char value) {
+    Orientation(char value) {
         this.value = value;
     }
 
