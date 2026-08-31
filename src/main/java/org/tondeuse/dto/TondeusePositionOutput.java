@@ -1,4 +1,4 @@
 package org.tondeuse.dto;
 
-public record TondeuseDTO(String result) {
+public record TondeusePositionOutput(String result) {
 }

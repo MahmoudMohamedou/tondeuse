@@ -21,14 +21,13 @@ public enum Orientation {
     }
 
     @JsonCreator
-    public static Orientation fromValue(char v) {
-        System.out.printf("Desarialisation Process: %c\n", v);
+    public static Orientation fromValue(Character orientationInput) {
         for (Orientation orientation : Orientation.values()) {
-            if (orientation.getValue() == v) {
+            if (orientation.getValue() == orientationInput) {
                 return orientation;
             }
         }
-        throw new IllegalArgumentException("No enum const Orientation for value " + v);
+        throw new IllegalArgumentException("No enum const Orientation for value " + orientationInput);
     }
 
 }

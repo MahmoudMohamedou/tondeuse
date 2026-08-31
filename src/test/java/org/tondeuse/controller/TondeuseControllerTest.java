@@ -7,7 +7,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.tondeuse.dto.TondeuseDTO;
+import org.tondeuse.dto.TondeusePositionOutput;
 import org.tondeuse.enums.Orientation;
 import org.tondeuse.models.Grille;
 import org.tondeuse.models.Point;
@@ -47,9 +47,7 @@ class TondeuseControllerTest {
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON.toString()))
-                .andExpect(content().json("""
-                        { "data": %s }     
-                        """.formatted(new ObjectMapper().writeValueAsString(tondeuse))));
+                .andExpect(content().json(new ObjectMapper().writeValueAsString(tondeuse)));
 
         verify(tondeuseService).findById(1);
     }
@@ -60,13 +58,13 @@ class TondeuseControllerTest {
         Tondeuse tondeuse = new Tondeuse(1, new Point(1, 2), Orientation.NORD, new Grille(5, 5));
 
 
-        when(tondeuseService.calculerLaPositionFinaleDuTondeuse(tondeuse.getId(), "GAGAGAGAA")).thenReturn(new TondeuseDTO("1 3 N"));
+        when(tondeuseService.calculerLaPositionFinaleDuTondeuse(tondeuse.getId(), "GAGAGAGAA")).thenReturn(new TondeusePositionOutput("1 3 N"));
 
-        mockMvc.perform(get("/final-position/1").param("instruction", "GAGAGAGAA"))
+        mockMvc.perform(get("/tondeuse/final-position/1").param("instruction", "GAGAGAGAA"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON.toString()))
-                .andExpect(jsonPath("$.data.result").value("1 3 N"));
+                .andExpect(jsonPath("$.result").value("1 3 N"));
 
         verify(tondeuseService).calculerLaPositionFinaleDuTondeuse(1, "GAGAGAGAA");
 
@@ -83,9 +81,7 @@ class TondeuseControllerTest {
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON.toString()))
-                .andExpect(content().json("""
-                        { "data": %s }     
-                        """.formatted(new ObjectMapper().writeValueAsString(List.of(tondeuse)))));
+                .andExpect(content().json(new ObjectMapper().writeValueAsString(List.of(tondeuse))));
 
         verify(tondeuseService).findAll();
     }
@@ -98,11 +94,9 @@ class TondeuseControllerTest {
 
         mockMvc.perform(post("/tondeuse").contentType("application/json").content(new ObjectMapper().writeValueAsString(tondeuse)))
                 .andDo(print())
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON.toString()))
-                .andExpect(content().json("""
-                        { "data": %s }     
-                        """.formatted(new ObjectMapper().writeValueAsString(tondeuse))));
+                .andExpect(content().json(new ObjectMapper().writeValueAsString(tondeuse)));
 
         verify(tondeuseService).save(any(Tondeuse.class));
     }

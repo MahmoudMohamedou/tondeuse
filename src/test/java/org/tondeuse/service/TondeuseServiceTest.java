@@ -43,7 +43,7 @@ class TondeuseServiceTest {
 
     @Test
     @DisplayName("Doit retourner une erreur si la tondeuse n'existe pas")
-    void calculer_la_position_finale_du_tondeuse_apres_instruction() {
+    void calculer_la_position_finale_du_tondeuse_doit_echouer() {
         int tondeuseId = 1;
         String instruction = "GAGAGAGAA";
         when(this.tondeuseRepository.findById(tondeuseId)).thenReturn(Optional.empty());

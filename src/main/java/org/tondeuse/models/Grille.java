@@ -18,12 +18,6 @@ public class Grille {
         this.largeur = largeur;
     }
 
-//    public Grille(int id, int longueur, int largeur) {
-//        this.id = id;
-//        this.longueur = longueur;
-//        this.largeur = largeur;
-//    }
-
     public int getId() {
         return id;
     }

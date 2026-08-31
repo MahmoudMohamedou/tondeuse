@@ -3,7 +3,7 @@ package org.tondeuse.service;
 import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.tondeuse.dto.TondeuseDTO;
+import org.tondeuse.dto.TondeusePositionOutput;
 import org.tondeuse.enums.Orientation;
 import org.tondeuse.models.Tondeuse;
 import org.tondeuse.repository.TondeuseRepository;
@@ -44,7 +44,7 @@ public class TondeuseService {
      * @param instruction Une chaine d'instruction (A: Avancer, G: Tourner à gauche, D: Tourner à droite)
      * @return Retourne la position et l'orientation finale
      */
-    public TondeuseDTO calculerLaPositionFinaleDuTondeuse(int id, String instruction) {
+    public TondeusePositionOutput calculerLaPositionFinaleDuTondeuse(int id, String instruction) {
         Optional<Tondeuse> tondeuse = this.tondeuseRepository.findById(id);
 
         if (tondeuse.isEmpty()) {
@@ -105,6 +105,6 @@ public class TondeuseService {
 
         String result = String.format("%d %d %c", finalPositionX, finalPositionY, orientation.getValue());
 
-        return new TondeuseDTO(result);
+        return new TondeusePositionOutput(result);
     }
 }

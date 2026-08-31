@@ -21,12 +21,6 @@ public class Point {
         this.x = x;
         this.y = y;
     }
-//
-//    public Point(int id, int x, int y) {
-//        this.id = id;
-//        this.x = x;
-//        this.y = y;
-//    }
 
     public int getX() {
         return x;

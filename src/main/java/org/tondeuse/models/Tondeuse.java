@@ -2,13 +2,16 @@ package org.tondeuse.models;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.tondeuse.enums.Orientation;
 
 @Entity
 public class Tondeuse {
+
     @Id @GeneratedValue
     private int id;
     @ManyToOne(cascade = CascadeType.PERSIST)
+    @NotNull
     private Point point;
     private Orientation orientation;
     @ManyToOne(cascade = CascadeType.PERSIST)
