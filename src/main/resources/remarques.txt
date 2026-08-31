@@ -1,0 +1,12 @@
+- Y'a pas assez de test, notamment (Test integration, service)
+- En plus on peut utiliser le parametrize test pour mieux factoriser
+- Comme "/tondeuse" est utilisé à pas mal de reprise peut être utiliser un prefix au niveau controller pour mieux factoriser
+-  Séparer les exceptions et les advices (dossier: exceptions, dossier: advice au lieu que tout soient en Advice)
+- L'API est couplé à l'entité (il est mieux de faire émérger des DTO/records pour retourner que les données dont l'API à besoin
+- éviter de faire "return null;" au lieu lancer une exception et le traiter avec l'exceptionHandler
+- éviter "System.out" et utiliser au lieu des logs
+- Mettre des logs avant de lancer des exceptions
+- Utiliser lombok pour éviter d'écrire trop de boilerplate
+- Pour la nomenclature des DTOS c'est mieux spécifier la nature du DTO
+
+exemple : TondeuseInput ou TondeuseOutput au lieu TondeuseDTO (qui est plus générique)
