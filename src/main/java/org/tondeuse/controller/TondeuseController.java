@@ -32,7 +32,7 @@ public class TondeuseController {
     }
 
     @GetMapping("/tondeuse")
-    public List<Tondeuse> findById() {
+    public List<Tondeuse> findAll() {
         return this.tondeuseService.findAll();
     }
 

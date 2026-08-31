@@ -47,9 +47,9 @@ public class TondeuseService {
     public TondeuseDTO calculerLaPositionFinaleDuTondeuse(int id, String instruction) {
         Optional<Tondeuse> tondeuse = this.tondeuseRepository.findById(id);
 
-        if (!tondeuse.isPresent()) {
+        if (tondeuse.isEmpty()) {
             logger.error("No Tondeuse found with id " + id);
-            return null;
+            throw new EntityNotFoundException("No Tondeuse found with id " + id);
         }
         int finalPositionX = tondeuse.get().getPoint().getX();
         int finalPositionY = tondeuse.get().getPoint().getY();
