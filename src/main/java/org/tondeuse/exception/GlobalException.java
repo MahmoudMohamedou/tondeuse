@@ -19,8 +19,8 @@ import java.util.Map;
 
 
 @RestControllerAdvice
-public class TondeuseExceptionAdvice {
-    private final static Logger logger = LoggerFactory.getLogger(TondeuseExceptionAdvice.class);
+public class GlobalException {
+    private final static Logger logger = LoggerFactory.getLogger(GlobalException.class);
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public MessageErrorDTO<?> handleMissMatchException(MethodArgumentTypeMismatchException ex) {
@@ -29,7 +29,7 @@ public class TondeuseExceptionAdvice {
                 ex.getPropertyName() + ", " +
                 "value " + ex.getValue() + "] cannot be converted. Required type: " +
                 ex.getRequiredType().getSimpleName();
-        return new MessageErrorDTO<>(HttpStatus.BAD_REQUEST.value(), errorMessage);
+        return new MessageErrorDTO<>(HttpStatus.BAD_REQUEST.value(), ex.getMessage());
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
